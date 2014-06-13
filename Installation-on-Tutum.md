@@ -6,22 +6,43 @@
 
 This should be self-explanatory
 
-### Launch RabbitMQ instance
+### Launch RabbitMQ instance on CloudAMQP
 
-* Go to Applications / Launch new application
-* Choose **tutum/rabbitmq** for the image under public images
-* On Application Configuration, use defaults
-* Under Environment Variables, add RABBITMQ_PASS=supersecret2 (replacing supersecret2 with your password of choice)
+*While it is possible to launch RabbitMQ on Tutum, it requires the use of [container links](http://docs.tutum.co/features/links/), so this tutorial uses [CloudAMQP](http://cloudamqp.com) instead*
 
-## Launch OpenOCR HTTP API Server
+* Create a new account on [CloudAMQP](http://cloudamqp.com)
+* Launch a new AMQP instance
+* From the [AMQP Console](https://api.cloudamqp.com/sso/cloudamqp/console) get your AMQP URL, eg, `amqp://cgj:BScjD@tiger.cloudamqp.com/cgj`
 
-* Go to Applications / Launch new application
+## Launch OpenOCR HTTP API Server on Tutum
+
+* Go to [Tutum.co](https://app.tutum.co) / Applications / Launch new application
 * Choose **tleyden5iwx/open-ocr** for the image under public images
 * Under Advanced Options / Ports, enter "8080/tcp" and hit Enter
-* For Run Command, enter `open-ocr-httpd -amqp_uri "${AMQP_URI}" -http_port ${HTTP_PORT}`  <-- What should the AMQP_URI be?
+* For Run Command, delete placeholder and enter `open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 8080`
+* Launch the instance
+* For the instance just launched, go to Endpoints and get the URL.  It should look something like this: `http://open-ocr-1-tleyden.delta.tutum.io:49600/`
 
-## Launch OpenOCR Worker
+## Launch OpenOCR Worker on Tutum
 
-* Go to Applications / Launch new application
+* Go to [Tutum.co](https://app.tutum.co) / Applications / Launch new application
 * Choose **tleyden5iwx/open-ocr** for the image under public images
-* For Run Command, enter `open-ocr-worker -amqp_uri "${AMQP_URI}"`  <-- What should the AMQP_URI be?
+* For Run Command, delete placeholder and enter `open-ocr-worker -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj`
+* Launch the instance
+
+## Verify
+
+Replacing `http://open-ocr-1-tleyden.delta.tutum.io:49600` with the Endpoint URL from the step above, run:
+
+```
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://open-ocr-1-tleyden.delta.tutum.io:49600/ocr
+```
+
+and if it works, you should see response:
+
+```
+You can create local variables for the pipelines within the template by
+preﬁxing the variable name with a “$" sign. Variable names have to be
+composed of alphanumeric characters and the underscore. In the example
+below I have used a few variations that work for variable names.
+```
