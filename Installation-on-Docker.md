@@ -1,1 +1,1 @@
-TODO
+See the [README](https://github.com/tleyden/open-ocr/blob/master/README.md) for instructions on installing on generic Docker. 
