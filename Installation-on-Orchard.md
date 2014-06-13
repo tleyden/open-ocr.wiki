@@ -18,10 +18,10 @@ The ip address `107.170.72.189` will be used as the `DOCKER_HOST` env variable b
 ## Launch docker images
 
 ```
-$ curl -O https://raw.githubusercontent.com/tleyden/open-ocr/master/launcher/launcher-orchard.sh
+$ curl -O https://raw.githubusercontent.com/tleyden/open-ocr/master/launcher/launcher.sh
 $ export DOCKER_HOST=107.170.72.189 RABBITMQ_PASS=supersecret2 HTTP_PORT=8080
-$ chmod +x launcher-orchard.sh
-$ ./launcher-orchard.sh
+$ chmod +x launcher.sh
+$ ./launcher.sh orchard
 ```
 
 ## Continue steps in README
