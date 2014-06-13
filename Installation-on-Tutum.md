@@ -1,4 +1,5 @@
-**These instructions are under construction and don't work yet**
+**These instructions are under construction and don't work yet.  Check back later**
+**These instructions are under construction and don't work yet.  Check back later**
 
 ### Create an account on Tutum
 
