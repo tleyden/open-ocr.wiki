@@ -1,4 +1,3 @@
-Welcome to the open-ocr wiki!
 
 ### Platform Specific Installation Instructions
 
