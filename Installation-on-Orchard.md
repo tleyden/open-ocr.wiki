@@ -23,3 +23,7 @@ $ export DOCKER_HOST=107.170.72.189 RABBITMQ_PASS=supersecret2 HTTP_PORT=8080
 $ chmod +x launcher-orchard.sh
 $ ./launcher-orchard.sh
 ```
+
+## Continue steps in README
+
+See the [README](https://github.com/tleyden/open-ocr/blob/master/README.md#test-the-rest-api) for instructions to [Test the REST API](https://github.com/tleyden/open-ocr/blob/master/README.md#test-the-rest-api)
