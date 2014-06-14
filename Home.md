@@ -4,4 +4,6 @@
 
 [[Installation on Docker]]
 
-[[Installation on Tutum]]
+[[Installation on Tutum]] - under construction
+
+[[Installation on Google Compute Engine]] - under construction
