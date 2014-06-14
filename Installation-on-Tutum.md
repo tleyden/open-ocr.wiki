@@ -2,6 +2,14 @@
 
 **These instructions are under construction and don't work yet.  Check back later**
 
+### Current status
+
+Fails with error:
+
+```
+[open-ocr-1] [Jun 13 23:45:10.237] 23:45:10.237667 [31mERROR: open /dev/urandom: no such file or directory[0m[2m -- open-ocr.(*OcrHttpHandler).ServeHTTP() at ocr_http_handler.go:42[0m
+```
+
 ### Create an account on Tutum
 
 This should be self-explanatory
