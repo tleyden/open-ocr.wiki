@@ -12,3 +12,6 @@
 
 [[Installation on Tutum]] - under construction
 
+### Alternative architectures
+
+[[Run RabbitMQ on CloudAMQP Service]] 
