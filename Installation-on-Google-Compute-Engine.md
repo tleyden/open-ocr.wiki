@@ -84,7 +84,7 @@ gce:~$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "${AMQP
 
 ## Verify that it's working 
 
-From your workstation, run:
+From your workstation or any other machine, run:
 
 ```
 $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://142.222.178.49:8080/ocr
