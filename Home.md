@@ -1,9 +1,12 @@
+### Generic Docker Installation Instructions
+
+[[Installation on Docker]]
+
 ### Platform Specific Installation Instructions
 
 [[Installation on Orchard]]
 
-[[Installation on Docker]]
+[[Installation on Google Compute Engine]]
 
 [[Installation on Tutum]] - under construction
 
-[[Installation on Google Compute Engine]] - under construction
