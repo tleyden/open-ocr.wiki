@@ -27,10 +27,10 @@ $ gcloud compute firewalls create allow-8080 --allow tcp:5672
 
 ## Launch OpenOCR HTTP Server
 
-SSH into your GCE instance as described in the last step of [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/), and then do the following:
+This assumes you are still SSH'd into your GCE instance.
 
 ```
-sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://cgj:BScjD@tiger.cloudamqp.com/cgj" -http_port 8080
+$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://cgj:BScjD@tiger.cloudamqp.com/cgj" -http_port 8080
 ```
 
 You **must** change the amqp_uri parameter to the one you created in the previous step: **Launch RabbitMQ instance on CloudAMQP**
@@ -38,7 +38,7 @@ You **must** change the amqp_uri parameter to the one you created in the previou
 To verify that it worked, run:
 
 ```
-curl http://localhost:8080
+$ curl http://localhost:8080
 ```
 
 and you should see "OpenOCR is running!" in the HTML returned.
@@ -50,7 +50,7 @@ This assumes you are still SSH'd into your GCE instance.
 Run a worker with:
 
 ```
-sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://cgj:BScjD@tiger.cloudamqp.com/cgj"
+$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://cgj:BScjD@tiger.cloudamqp.com/cgj"
 ```
 
 Again, you must replace the amqp_uri parameter with the one you created in the previous step.
