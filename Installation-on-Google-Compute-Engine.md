@@ -50,7 +50,7 @@ So in the example of this tutorial, that would be:
 amqp://admin:supersecret2@142.222.178.49/
 ```
 
-To make life easier in later stesp, export that as an environment variable on your GCE instance:
+To make life easier in later steps, export that as an environment variable on your GCE instance:
 
 ```
 gce:~$ export AMQP_URI=amqp://admin:supersecret2@142.222.178.49/
