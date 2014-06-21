@@ -67,7 +67,7 @@ gce:~$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp
 To verify that it worked, run:
 
 ```
-$ curl http://localhost:8080
+gce:~$ curl http://localhost:8080
 ```
 
 and you should see "OpenOCR is running!" in the HTML returned.
@@ -79,10 +79,12 @@ This assumes you are still SSH'd into your GCE instance.
 Run a worker with:
 
 ```
-$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "${AMQP_URI}"
+gce:~$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "${AMQP_URI}"
 ```
 
 ## Verify that it's working 
+
+From your workstation, run:
 
 ```
 $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://142.222.178.49:8080/ocr
