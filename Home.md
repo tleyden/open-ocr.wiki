@@ -12,7 +12,7 @@
 
 [[Run RabbitMQ on CloudAMQP Service]] 
 
-## Under Construction
+### Under Construction
 
 [[Installation on Tutum]] - under construction
 
