@@ -58,7 +58,7 @@ This assumes you are still SSH'd into your GCE instance.
 $ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://admin:supersecret2@142.222.178.49/" -http_port 8080
 ```
 
-You **must** change the amqp_uri parameter to reflect your actual amqp_uri, depending on your ip address and password.
+You **must** substitue the amqp_uri parameter used above to reflect your actual amqp_uri, depending on your ip address and password.
 
 To verify that it worked, run:
 
