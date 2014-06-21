@@ -8,11 +8,11 @@
 
 [[Installation on Google Compute Engine]]
 
+[[Installation on Tutum]] - *under construction*
+
 ### Alternative architectures
 
 [[Run RabbitMQ on CloudAMQP Service]] 
 
-### Under Construction
 
-[[Installation on Tutum]] - under construction
 
