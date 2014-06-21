@@ -1,5 +1,4 @@
 
-
 ## Install Orchard CLI tool
 
 See the [Orchard Getting Started Guide](https://www.orchardup.com/docs)
@@ -31,7 +30,8 @@ $ ./launcher.sh orchard
 From your workstation or any other machine, run:
 
 ```
-$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://107.170.72.189:8080/ocr
+$ export DOCKER_HOST=107.170.72.189 HTTP_PORT=8080
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
 ```
 
 and you should see the following decoded OCR text output:
