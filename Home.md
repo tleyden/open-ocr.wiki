@@ -1,8 +1,8 @@
-### Generic Docker Installation Instructions
+### Generic 
 
 [[Installation on Docker]]
 
-### Platform Specific Installation Instructions
+### Platform Specific 
 
 [[Installation on Orchard]]
 
