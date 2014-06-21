@@ -1,4 +1,3 @@
-
 ## Create GCE instance and ssh in
 
 Follow the instructions on [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/).
@@ -51,7 +50,7 @@ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://cgj:BS
 
 Again, you must replace the amqp_uri parameter with the one you created in the previous step.
 
-## Verify via REST API curl request
+## Verify that it's working 
 
 ### First find your external IP
 
@@ -65,7 +64,7 @@ open-ocr RUNNING us-central1-a f1-micro    10.240.74.44 142.222.178.49
 
 Your external ip is listed under the externalIP column, eg `142.222.178.49` in this example.
 
-### Run curl
+### Make a REST API curl request
 
 ```
 $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://142.222.178.49:8080/ocr
