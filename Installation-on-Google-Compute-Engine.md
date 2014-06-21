@@ -4,18 +4,6 @@ Follow the instructions on [Running Docker on Google Compute Engine](http://docs
 
 At this point you should be ssh'd into your GCE instance
 
-### Launch RabbitMQ 
-
-SSH into your GCE instance as described in the last step of [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/)
-
-Choose a password for your RabbitMQ instance, eg, *supersecret2*
-
-Now launch RabbitMQ using the password you chose:
-
-```
-gce:~$ sudo docker run -d -p 5672:5672 -p 15672:15672 -e RABBITMQ_PASS=supersecret2 tutum/rabbitmq
-```
-
 ## Add firewall rules
 
 This should be run on your workstation, and assumes you've already installed the `gcloud` utility as described in [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/).
@@ -25,7 +13,9 @@ $ gcloud compute firewalls create allow-8080 --allow tcp:8080
 $ gcloud compute firewalls create allow-5672 --allow tcp:5672
 ```
 
-### Find your external IP
+This assumes you are going to use 8080 as your `HTTP_PORT` in the step below when you launch the docker images.
+
+### Find your host address
 
 On your workstation with the `gcloud` tool installed, run:
 
@@ -36,50 +26,18 @@ open-ocr RUNNING us-central1-a f1-micro    10.240.74.44 142.222.178.49
 ```
 Your external ip is listed under the externalIP column, eg `142.222.178.49` in this example.
 
-## Find your amqp URI
 
-You will need to know your amqp URI for the next steps.  The amqp URI is made up of:
+## Launch docker images
 
-```
-amqp://<username>:<rabbitmq_password>@<external_ip>/
-```
+SSH into your GCE instance as described in the last step of [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/) and run the following commands:
 
-So in the example of this tutorial, that would be:
+*Make sure that you substitute `DOCKER_HOST` with the host address from the above step, and choose a sensible value for `RABBITMQ_PASS`*  
 
 ```
-amqp://admin:supersecret2@142.222.178.49/
-```
-
-To make life easier in later steps, export that as an environment variable on your GCE instance:
-
-```
-gce:~$ export AMQP_URI=amqp://admin:supersecret2@142.222.178.49/
-```
-
-## Launch OpenOCR HTTP Server
-
-This assumes you are still SSH'd into your GCE instance.
-
-```
-gce:~$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "${AMQP_URI}" -http_port 8080
-```
-
-To verify that it worked, run:
-
-```
-gce:~$ curl http://localhost:8080
-```
-
-and you should see "OpenOCR is running!" in the HTML returned.
-
-## Launch OpenOCR Worker
-
-This assumes you are still SSH'd into your GCE instance.
-
-Run a worker with:
-
-```
-gce:~$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "${AMQP_URI}"
+gce:~$ curl -O https://raw.githubusercontent.com/tleyden/open-ocr/master/launcher/launcher.sh
+gce:~$ export DOCKER_HOST=142.222.178.49 RABBITMQ_PASS=supersecret2 HTTP_PORT=8080
+gce:~$ chmod +x launcher.sh
+gce:~$ ./launcher.sh gce
 ```
 
 ## Verify that it's working 
@@ -98,3 +56,5 @@ preﬁxing the variable name with a “$" sign. Variable names have to be
 composed of alphanumeric characters and the underscore. In the example
 below I have used a few variations that work for variable names.
 ```
+
+
