@@ -13,7 +13,7 @@ Choose a password for your RabbitMQ instance, eg, *supersecret2*
 Now launch RabbitMQ using the password you chose:
 
 ```
-sudo docker run -d -p 5672:5672 -p 15672:15672 -e RABBITMQ_PASS=supersecret2 tutum/rabbitmq
+gce:~$ sudo docker run -d -p 5672:5672 -p 15672:15672 -e RABBITMQ_PASS=supersecret2 tutum/rabbitmq
 ```
 
 ## Add firewall rules
@@ -50,15 +50,19 @@ So in the example of this tutorial, that would be:
 amqp://admin:supersecret2@142.222.178.49/
 ```
 
+To make life easier in later stesp, export that as an environment variable on your GCE instance:
+
+```
+gce:~$ export AMQP_URI=amqp://admin:supersecret2@142.222.178.49/
+```
+
 ## Launch OpenOCR HTTP Server
 
 This assumes you are still SSH'd into your GCE instance.
 
 ```
-$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://admin:supersecret2@142.222.178.49/" -http_port 8080
+gce:~$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "${AMQP_URI}" -http_port 8080
 ```
-
-You **must** substitue the amqp_uri parameter used above to reflect your actual amqp_uri, depending on your ip address and password.
 
 To verify that it worked, run:
 
@@ -75,14 +79,10 @@ This assumes you are still SSH'd into your GCE instance.
 Run a worker with:
 
 ```
-$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://admin:supersecret2@142.222.178.49/"
+$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "${AMQP_URI}"
 ```
 
-Again, you must replace the amqp_uri parameter with the one you created in the previous step.
-
 ## Verify that it's working 
-
-### Make a REST API curl request
 
 ```
 $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://142.222.178.49:8080/ocr
