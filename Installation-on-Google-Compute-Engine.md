@@ -45,7 +45,8 @@ gce:~$ ./launcher.sh gce
 From your workstation or any other machine, run:
 
 ```
-$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://142.222.178.49:8080/ocr
+$ export DOCKER_HOST=142.222.178.49 HTTP_PORT=8080
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
 ```
 
 and you should see the following decoded OCR text output:
