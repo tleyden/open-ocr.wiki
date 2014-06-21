@@ -22,7 +22,32 @@ This should be run on your workstation, and assumes you've already installed the
 
 ```
 $ gcloud compute firewalls create allow-8080 --allow tcp:8080
-$ gcloud compute firewalls create allow-8080 --allow tcp:5672
+$ gcloud compute firewalls create allow-5672 --allow tcp:5672
+```
+
+### Find your external IP
+
+On your workstation with the `gcloud` tool installed, run:
+
+```
+$ gcloud compute instances list -l
+name     status  zone          machineType internalIP   externalIP
+open-ocr RUNNING us-central1-a f1-micro    10.240.74.44 142.222.178.49
+```
+Your external ip is listed under the externalIP column, eg `142.222.178.49` in this example.
+
+## Find your amqp URI
+
+You will need to know your amqp URI for the next steps.  The amqp URI is made up of:
+
+```
+amqp://<username>:<rabbitmq_password>@<external_ip>/
+```
+
+So in the example of this tutorial, that would be:
+
+```
+amqp://admin:supersecret2@142.222.178.49/
 ```
 
 ## Launch OpenOCR HTTP Server
@@ -30,7 +55,7 @@ $ gcloud compute firewalls create allow-8080 --allow tcp:5672
 This assumes you are still SSH'd into your GCE instance.
 
 ```
-$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://cgj:BScjD@tiger.cloudamqp.com/cgj" -http_port 8080
+$ sudo docker run -d -p 8080:8080 tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://admin:supersecret2@142.222.178.49/" -http_port 8080
 ```
 
 You **must** change the amqp_uri parameter to the one you created in the previous step: **Launch RabbitMQ instance on CloudAMQP**
@@ -50,24 +75,12 @@ This assumes you are still SSH'd into your GCE instance.
 Run a worker with:
 
 ```
-$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://cgj:BScjD@tiger.cloudamqp.com/cgj"
+$ sudo docker run -d tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://admin:supersecret2@142.222.178.49/"
 ```
 
 Again, you must replace the amqp_uri parameter with the one you created in the previous step.
 
 ## Verify that it's working 
-
-### First find your external IP
-
-On your workstation with the `gcloud` tool installed, run:
-
-```
-$ gcloud compute instances list -l
-name     status  zone          machineType internalIP   externalIP
-open-ocr RUNNING us-central1-a f1-micro    10.240.74.44 142.222.178.49
-```
-
-Your external ip is listed under the externalIP column, eg `142.222.178.49` in this example.
 
 ### Make a REST API curl request
 
