@@ -8,5 +8,7 @@
 
 [[Installation on Google Compute Engine + CloudAMQP]]
 
+[[Installation on Google Compute Engine]]
+
 [[Installation on Tutum]] - under construction
 
