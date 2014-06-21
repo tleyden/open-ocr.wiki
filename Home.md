@@ -6,7 +6,7 @@
 
 [[Installation on Orchard]]
 
-[[Installation on Google Compute Engine]]
+[[Installation on Google Compute Engine + CloudAMQP]]
 
 [[Installation on Tutum]] - under construction
 
