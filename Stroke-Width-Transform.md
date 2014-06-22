@@ -1,4 +1,4 @@
-The latest version of OpenOCR has the ability to preprocess the image using [Stroke Width Transform]((http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf)), which is capable of extracting the text from an image.  
+The latest version of OpenOCR has the ability to preprocess the image using [Stroke Width Transform]((http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf)), which is capable of removing the non-text pixels from an image.  
 
 Here is a [visual example](http://answers.opencv.org/question/18101/java-opencv-tesseract-ocr-code-regocnition/) of Stroke Width Transform in action.
 
