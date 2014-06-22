@@ -56,4 +56,4 @@ In the case of this test image, since it's black test on a white background, pas
 ### References
 
 * [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf) - [alternate link](http://yoni.wexlers.org/papers/2010TextDetection.pdf)
-* [Project Naptha](projectnaptha.com)
+* [Project Naptha](http://www.projectnaptha.com)
