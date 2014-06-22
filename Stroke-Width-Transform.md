@@ -1,0 +1,42 @@
+The latest version of OpenOCR has the ability to preprocess the image using Stroke Width Transform, which is capable of extracting the text from an image.  Here is a [paper that describes the algorithm](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf)
+
+### Running it
+
+This was just recently added, and so the `launcher.sh` script hasn't been updated yet.  In the meantime, you should be able to get it running with the following:
+
+```
+$ export AMQP_URI=amqp://admin:${RABBITMQ_PASS}@${DOCKER_HOST}/
+$ docker run -d tleyden5iwx/open-ocr-preprocessor open-ocr-preprocessor -amqp_uri "${AMQP_URI}" -preprocessor "stroke-width-transform"
+```
+
+### Verifying it works
+
+```
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"]}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+```
+
+Expected result:
+
+```
+YH XMCDMTDC
+```
+
+### Compare to default Tesseract output
+
+```
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract"}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+```
+
+Expected result:
+
+```
+E' ,‘YHwacpMTDCH ;
+ 3?". ‘  V‘L"~m> I shah-r}. I’VMU' i 5: 1“”. A"
+```
+
+As you can see, in this particular case the Stroke Width Transform makes a huge positive difference.
+
+### References
+
+* [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf)
+* [Project Naptha](projectnaptha.com)
