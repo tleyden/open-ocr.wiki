@@ -14,8 +14,6 @@
 
 [[Stroke Width Transform]]
 
-[[Get Stroke Width Transform Working]]
-
 ### Alternative architectures
 
 [[Run RabbitMQ on CloudAMQP Service]] 
