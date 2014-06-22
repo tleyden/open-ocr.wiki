@@ -58,3 +58,4 @@ In the case of this test image, since it's black test on a white background, pas
 * [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf) - [alternate link](http://yoni.wexlers.org/papers/2010TextDetection.pdf)
 * [Project Naptha](http://www.projectnaptha.com)
 * [Real-Time Scene Text Localization and Recognition](http://cmp.felk.cvut.cz/~neumalu1/neumann-cvpr2012.pdf)
+* [Robust Text Detection in Natural Images](http://web.stanford.edu/~dmchen/documents/ICIP2011_RobustTextDetection.pdf)
