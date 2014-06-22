@@ -53,8 +53,16 @@ Legal values for `preprocessor-args/stroke-width-transform`:
 
 In the case of this test image, since it's black test on a white background, passing in "0" completely breaks the OCR and it returns no output.
 
-### References
+### Docker images
 
+* [stroke-width-transform](https://registry.hub.docker.com/u/tleyden5iwx/stroke-width-transform/)
+* [open-ocr-preprocessor](https://registry.hub.docker.com/u/tleyden5iwx/open-ocr-preprocessor/)
+
+### Code
+
+* [DetectText](https://github.com/tleyden/DetectText)
+
+### References
 * [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf) - [alternate link](http://yoni.wexlers.org/papers/2010TextDetection.pdf)
 * [Project Naptha](http://www.projectnaptha.com)
 * [Real-Time Scene Text Localization and Recognition](http://cmp.felk.cvut.cz/~neumalu1/neumann-cvpr2012.pdf)
