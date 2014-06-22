@@ -10,6 +10,10 @@
 
 [[Installation on Tutum]] - *under construction*
 
+### Preprocessors
+
+[[Get Stroke Width Transform Working]]
+
 ### Alternative architectures
 
 [[Run RabbitMQ on CloudAMQP Service]] 
