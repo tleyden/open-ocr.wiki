@@ -36,6 +36,21 @@ E' ,‘YHwacpMTDCH ;
 
 As you can see, in this particular case the Stroke Width Transform makes a huge positive difference.
 
+### Black-on-white text
+
+By default, it expects black text on a white background.  However, if you have white text on a black background, you will want to pass an additional parameter as follows:
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"], "preprocessor-args":["0"]}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+```
+
+Legal values:
+
+* "0" -- white text on a black background
+* "1" -- black text on a white background (default)
+
+In the case of this test image, since it's black test on a white background, passing in "0" completely breaks the OCR and it returns no output.
+
 ### References
 
 * [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf) - [alternate link](http://yoni.wexlers.org/papers/2010TextDetection.pdf)
