@@ -1,4 +1,3 @@
-
 [Description of Stroke Width Transform](http://answers.opencv.org/question/18101/java-opencv-tesseract-ocr-code-regocnition/?answer=35462#post-id-35462)
 
 ### Running it
@@ -11,14 +10,24 @@ $ docker run -d tleyden5iwx/open-ocr-preprocessor open-ocr-preprocessor -amqp_ur
 ### Verifying it
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract", "preprocessors":["stroke-width-transform"]}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"]}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
 ```
 
 Expected result:
 
 ```
-You can create local variables for the pipelines within the template by
-preﬁxing the variable name with a “55” sign. Va 'able names have to be
-composed of alphanume 'c characters and e underscore. In the example
-below I have used a few variations that wor for variable names.
+YH XMCDMTDC
+```
+
+### Compare to non stroke-width-transform version
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract"}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+```
+
+Expected result:
+
+```
+E' ,‘YHwacpMTDCH ;
+ 3?". ‘  V‘L"~m> I shah-r}. I’VMU' i 5: 1“”. A"
 ```
