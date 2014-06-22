@@ -1,4 +1,4 @@
-The latest version of OpenOCR has the ability to preprocess the image using Stroke Width Transform, which is capable of extracting the text from an image.  Here is a [paper that describes the algorithm](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf)
+The latest version of OpenOCR has the ability to preprocess the image using Stroke Width Transform, which is capable of extracting the text from an image.  Here is a [paper that describes the algorithm](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf) in detail.
 
 ### Running it
 
@@ -38,5 +38,5 @@ As you can see, in this particular case the Stroke Width Transform makes a huge 
 
 ### References
 
-* [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf)
+* [Stroke Width Transform](http://www.math.tau.ac.il/~turkel/imagepapers/text_detection.pdf) - [alternate link](http://yoni.wexlers.org/papers/2010TextDetection.pdf)
 * [Project Naptha](projectnaptha.com)
