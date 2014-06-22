@@ -43,10 +43,10 @@ As you can see, in this particular case the Stroke Width Transform makes a huge 
 By default, it expects black text on a white background.  However, if you have white text on a black background, you will want to pass an additional parameter as follows:
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"], "preprocessor-args":["0"]}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"], "preprocessor-args":{"stroke-width-transform":"0"}}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
 ```
 
-Legal values:
+Legal values for `preprocessor-args/stroke-width-transform`:
 
 * "0" -- white text on a black background
 * "1" -- black text on a white background (default)
