@@ -2,6 +2,8 @@ The latest version of OpenOCR has the ability to preprocess the image using [Str
 
 Here is a [visual example](http://answers.opencv.org/question/18101/java-opencv-tesseract-ocr-code-regocnition/) of Stroke Width Transform in action.
 
+[[Stroke Width Transform In Action]]
+
 ### Running it
 
 This was just recently added, and so the `launcher.sh` script hasn't been updated yet.  In the meantime, you should be able to get it running with the following:
