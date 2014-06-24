@@ -2,7 +2,7 @@ The latest version of OpenOCR has the ability to preprocess the image using [Str
 
 Here is an example of [[Stroke Width Transform In Action]].
 
-### Running it
+### Start an additional worker 
 
 This was just recently added, and so the `launcher.sh` script hasn't been updated yet.  In the meantime, you should be able to get it running with the following:
 
