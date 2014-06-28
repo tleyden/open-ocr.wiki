@@ -31,7 +31,7 @@ This should be self-explanatory
 * For Run Command, delete placeholder and enter 
 
 ```
-open-ocr-httpd -amqp_uri amqp://<your_username>:<your_password>@tiger.cloudamqp.com/<your_username> -http_port 8080
+open-ocr-httpd -http_port 8080 -amqp_uri amqp://<your_username>:<your_password>@tiger.cloudamqp.com/<your_username>
 ```
 
 * Important note: in the step above you will need to **use your own RabbitMQ URI**.
