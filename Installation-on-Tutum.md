@@ -20,7 +20,7 @@ This should be self-explanatory
 
 * Create a new account on [CloudAMQP](http://cloudamqp.com)
 * Launch a new AMQP instance
-* From the [AMQP Console](https://api.cloudamqp.com/sso/cloudamqp/console) get your AMQP URL, eg, `amqp://cgj:BScjD@tiger.cloudamqp.com/cgj`
+* From the [AMQP Console](https://api.cloudamqp.com/sso/cloudamqp/console) get your AMQP URL, eg, `amqp://<your_username>:<your_password>@tiger.cloudamqp.com/<your_username>`
 
 ## Launch OpenOCR HTTP API Server on Tutum
 
@@ -31,7 +31,7 @@ This should be self-explanatory
 * For Run Command, delete placeholder and enter 
 
 ```
-open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 8080
+open-ocr-httpd -amqp_uri amqp://<your_username>:<your_password>@tiger.cloudamqp.com/<your_username> -http_port 8080
 ```
 
 * Important note: in the step above you will need to **use your own RabbitMQ URI**.
@@ -45,7 +45,7 @@ open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 808
 * For Run Command, delete placeholder and enter:
 
 ```
-open-ocr-worker -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj
+open-ocr-worker -amqp_uri amqp://<your_username>:<your_password>@tiger.cloudamqp.com/<your_username>
 ```
 
 * Important note: in the step above you will need to **use your own RabbitMQ URI**.
