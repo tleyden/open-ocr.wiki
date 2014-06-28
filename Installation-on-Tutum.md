@@ -34,6 +34,7 @@ This should be self-explanatory
 open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 8080
 ```
 
+* Important note: in the step above you will need to **use your own RabbitMQ URI**.
 * Launch the instance
 
 ## Launch OpenOCR Worker on Tutum
