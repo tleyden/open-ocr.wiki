@@ -26,6 +26,7 @@ This should be self-explanatory
 
 * Go to [Tutum.co](https://app.tutum.co) / Applications / Launch new application
 * Choose **tleyden5iwx/open-ocr** for the image under public images
+* Under Application Name, enter "open-ocr-httpd"
 * Under Advanced Options / Ports, enter "8080/tcp" and hit Enter
 * For Run Command, delete placeholder and enter 
 
@@ -34,12 +35,12 @@ open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 808
 ```
 
 * Launch the instance
-* For the instance just launched, go to Endpoints and get the URL.  It should look something like this: `http://open-ocr-1-tleyden.delta.tutum.io:49600/`
 
 ## Launch OpenOCR Worker on Tutum
 
 * Go to [Tutum.co](https://app.tutum.co) / Applications / Launch new application
 * Choose **tleyden5iwx/open-ocr** for the image under public images
+* Under Application Name, enter "open-ocr-worker"
 * For Run Command, delete placeholder and enter:
 
 ```
@@ -51,10 +52,21 @@ open-ocr-worker -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj
 
 ## Verify
 
-Replacing `http://open-ocr-1-tleyden.delta.tutum.io:49600` with the Endpoint URL from the step above, run:
+### Find URL
+
+* Find the Tutum application for the open-ocr-httpd application launched in the above step. 
+* Click the container listed under the application.  
+* Under endpoints, the far right column will contain a URL, eg `http://open-ocr-1-tleyden.delta.tutum.io:49600/`
+* On your workstation, set an environment variable:
 
 ```
-$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://open-ocr-1-tleyden.delta.tutum.io:49600/ocr
+$ export OPEN_OCR_HOST=http://open-ocr-1-tleyden.delta.tutum.io:49600
+```
+
+### Curl Request
+
+```
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' ${OPEN_OCR_HOST}/ocr
 ```
 
 and if it works, you should see response:
