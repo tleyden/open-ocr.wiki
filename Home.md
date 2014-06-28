@@ -8,7 +8,7 @@
 
 [[Installation on Google Compute Engine]]
 
-[[Installation on Tutum]] - *under construction*
+[[Installation on Tutum]]
 
 ### Preprocessors
 
