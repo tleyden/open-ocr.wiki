@@ -1,14 +1,3 @@
-**These instructions are under construction and don't work yet.  Check back later**
-
-**These instructions are under construction and don't work yet.  Check back later**
-
-### Current status
-
-Fails with error:
-
-```
-[open-ocr-1] [Jun 13 23:45:10.237] 23:45:10.237667 [31mERROR: open /dev/urandom: no such file or directory[0m[2m -- open-ocr.(*OcrHttpHandler).ServeHTTP() at ocr_http_handler.go:42[0m
-```
 
 ### Create an account on Tutum
 
@@ -16,7 +5,7 @@ This should be self-explanatory
 
 ### Launch RabbitMQ instance on CloudAMQP
 
-*While it is possible to launch RabbitMQ on Tutum, it requires the use of [container links](http://docs.tutum.co/features/links/), so this tutorial uses [CloudAMQP](http://cloudamqp.com) instead*
+*While it is possible to launch RabbitMQ on Tutum, it requires the use of [container links](http://docs.tutum.co/features/links/), so this tutorial uses [CloudAMQP](http://cloudamqp.com) instead.  A future tutorial will use container links and run all components of the system on Tutum.*
 
 * Create a new account on [CloudAMQP](http://cloudamqp.com)
 * Launch a new AMQP instance
