@@ -27,7 +27,12 @@ This should be self-explanatory
 * Go to [Tutum.co](https://app.tutum.co) / Applications / Launch new application
 * Choose **tleyden5iwx/open-ocr** for the image under public images
 * Under Advanced Options / Ports, enter "8080/tcp" and hit Enter
-* For Run Command, delete placeholder and enter `open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 8080`
+* For Run Command, delete placeholder and enter 
+
+```
+open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 8080
+```
+
 * Launch the instance
 * For the instance just launched, go to Endpoints and get the URL.  It should look something like this: `http://open-ocr-1-tleyden.delta.tutum.io:49600/`
 
