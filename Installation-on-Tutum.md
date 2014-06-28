@@ -40,12 +40,13 @@ open-ocr-httpd -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj -http_port 808
 
 * Go to [Tutum.co](https://app.tutum.co) / Applications / Launch new application
 * Choose **tleyden5iwx/open-ocr** for the image under public images
-* For Run Command, delete placeholder and enter 
+* For Run Command, delete placeholder and enter:
 
 ```
 open-ocr-worker -amqp_uri amqp://cgj:BScjD@tiger.cloudamqp.com/cgj
 ```
 
+* Important note: in the step above you will need to **use your own RabbitMQ URI**.
 * Launch the instance
 
 ## Verify
