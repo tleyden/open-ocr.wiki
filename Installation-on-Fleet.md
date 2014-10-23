@@ -1,5 +1,4 @@
-
-**These instructions are in progress**
+**These instructions are in progress -- extracted from https://github.com/tleyden/open-ocr/issues/16**
 
 ## httpd.service
 
