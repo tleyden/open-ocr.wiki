@@ -2,6 +2,8 @@
 
 [[Installation on Docker]]
 
+[[Installation on Fleet]]
+
 ### Platform Specific 
 
 [[Installation on Orchard]]
