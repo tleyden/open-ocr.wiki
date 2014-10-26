@@ -17,6 +17,20 @@ $ fleetctl load rabbitmq.service
 Unit rabbitmq.service loaded on 15d83e47.../10.150.82.60
 ```
 
+## Load httpd
+
+```
+$ vi httpd.service  # copy/paste the file contents from below, modifying rabbit ip address
+$ fleetctl load httpd.service
+Unit httpd.service loaded on 5b3c998b.../10.187.58.47
+```
+
+**Verify httpd**
+
+```
+$ curl -v http://10.187.58.47:8080/
+```
+
 # Unit files
 
 ## rabbitmq.service
