@@ -87,7 +87,7 @@ $ curl -v http://10.187.58.47:8080/
 Description=rabbitmq
 
 [Service]
-TimeoutStartSec=0
+TimeoutStartSec=120
 ExecStartPre=-/usr/bin/docker kill rabbitmq
 ExecStartPre=-/usr/bin/docker rm rabbitmq
 ExecStartPre=/usr/bin/docker pull tutum/rabbitmq
@@ -102,7 +102,7 @@ ExecStop=/usr/bin/docker stop rabbitmq
 Description=httpd
 
 [Service]
-TimeoutStartSec=1
+TimeoutStartSec=120
 ExecStartPre=-/usr/bin/docker kill httpd
 ExecStartPre=-/usr/bin/docker rm httpd
 ExecStart=/usr/bin/docker run -p 8080:8080 --name httpd tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://admin:rabbit1@172.17.8.101" -http_port 8080
@@ -116,7 +116,7 @@ ExecStop=/usr/bin/docker stop httpd
 Description=tesseract
 
 [Service]
-TimeoutStartSec=30
+TimeoutStartSec=120
 ExecStartPre=-/usr/bin/docker kill tesseract
 ExecStartPre=-/usr/bin/docker rm tesseract
 ExecStart=/usr/bin/docker run --name tesseract tleyden5iwx/open-ocr open-ocr-worker -amqp_uri "amqp://admin:rabbit1@172.17.8.101"
