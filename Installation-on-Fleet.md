@@ -5,7 +5,7 @@
 * Go here: https://coreos.com/docs/running-coreos/cloud-providers/ec2/
 * Launch a 3 node cloud formation
 * Go to EC2 console and pick any node, get the public IP
-* ssh in as core@<instance ip>
+* ssh in as `core@<instance ip>`
 
 # Load unit files
 
