@@ -76,7 +76,6 @@ ExecStop=/usr/bin/docker stop rabbitmq
 ```
 [Unit]
 Description=httpd
-Requires=rabbitmq.service
 
 [Service]
 TimeoutStartSec=1
