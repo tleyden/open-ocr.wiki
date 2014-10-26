@@ -4,8 +4,27 @@
 
 * Go here: https://coreos.com/docs/running-coreos/cloud-providers/ec2/
 * Launch a 3 node cloud formation
+* At some point, it will ask you to inject an AWS key: let's call this `aws.cer`
+
+# Setup SSH
+
+In order to enable a coreOS node to communicate with another node over ssh (required for certain fleetctl commands like `status`), you will need to do a few steps to enable that.
+
+**Add key to agent**
+
+From the machine you are ssh'ing into the CoreOS cluster with (eg, your laptop), you need to add the injected AWS key to your ssh-agent.
+
+```
+$ ssh-add aws.cer
+Identity added: aws.cer (aws.cer)
+```
+
+Now you are ready to ssh into your CoreOS cluster.
+
+# SSH into CoreOS machine
+
 * Go to EC2 console and pick any node, get the public IP
-* ssh in as `core@<instance ip>`
+* ssh in using this command `$ ssh -i aws.cer -A core@<instance ip>`
 
 # Start units
 
@@ -46,6 +65,11 @@ $ fleetctl list-units
 
 **It's not starting for me (goes to failed state), and when I try to check out the journal or the status, I get an error.  Reading http://cloudhelix.net/coreos-on-the-cloudhelix-platform/ to try to figure this out, but that's not working so far either.**
 
+Workaround attempt -- add ssh-agent based on https://coreos.com/docs/launching-containers/launching/fleet-using-the-client/
+
+```
+ssh-add ~/.ssh/id_rsa
+```
 You should see the `httpd.service` as being active.
 
 **Verify httpd**
