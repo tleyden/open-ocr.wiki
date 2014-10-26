@@ -1,19 +1,23 @@
 **These instructions are in progress -- extracted from https://github.com/tleyden/open-ocr/issues/16**
 
-## httpd.service
+# Kick off a cluster on AWS
+
+* Go here: https://coreos.com/docs/running-coreos/cloud-providers/ec2/
+* Launch a 3 node cloud formation
+* Go to EC2 console and pick any node, get the public IP
+* ssh in as core@<instance ip>
+
+# Load unit files
+
+## Load rabbitmq
 
 ```
-[Unit]
-Description=httpd
-Requires=rabbitmq.service
-
-[Service]
-TimeoutStartSec=1
-ExecStartPre=-/usr/bin/docker kill httpd
-ExecStartPre=-/usr/bin/docker rm httpd
-ExecStart=/usr/bin/docker run -p 8080:8080 --name httpd tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://admin:rabbit1@172.17.8.101" -http_port 8080
-ExecStop=/usr/bin/docker stop httpd
+$ vi rabbitmq.service  # copy/paste the file contents from below
+$ fleetctl load rabbitmq.service
+Unit rabbitmq.service loaded on 15d83e47.../10.150.82.60
 ```
+
+# Unit files
 
 ## rabbitmq.service
 
@@ -28,6 +32,21 @@ ExecStartPre=-/usr/bin/docker rm rabbitmq
 ExecStartPre=/usr/bin/docker pull tutum/rabbitmq
 ExecStart=/usr/bin/docker run --name rabbitmq -p 5672:5672 -p 15672:15672 -e RABBITMQ_PASS=rabbit1 tutum/rabbitmq
 ExecStop=/usr/bin/docker stop rabbitmq
+```
+
+## httpd.service
+
+```
+[Unit]
+Description=httpd
+Requires=rabbitmq.service
+
+[Service]
+TimeoutStartSec=1
+ExecStartPre=-/usr/bin/docker kill httpd
+ExecStartPre=-/usr/bin/docker rm httpd
+ExecStart=/usr/bin/docker run -p 8080:8080 --name httpd tleyden5iwx/open-ocr open-ocr-httpd -amqp_uri "amqp://admin:rabbit1@172.17.8.101" -http_port 8080
+ExecStop=/usr/bin/docker stop httpd
 ```
 
 ## tesseract.service 
