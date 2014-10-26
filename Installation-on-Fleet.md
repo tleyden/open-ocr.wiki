@@ -44,6 +44,8 @@ Unit httpd.service loaded on 5b3c998b.../10.187.58.47
 $ fleetctl list-units
 ```
 
+**It's not starting for me (goes to failed state), and when I try to check out the journal or the status, I get an error.  Reading http://cloudhelix.net/coreos-on-the-cloudhelix-platform/ to try to figure this out, but that's not working so far either.**
+
 You should see the `httpd.service` as being active.
 
 **Verify httpd**
