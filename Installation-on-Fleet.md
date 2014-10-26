@@ -7,23 +7,44 @@
 * Go to EC2 console and pick any node, get the public IP
 * ssh in as `core@<instance ip>`
 
-# Load unit files
+# Start units
 
-## Load rabbitmq
+## rabbitmq
 
 ```
 $ vi rabbitmq.service  # copy/paste the file contents from below
-$ fleetctl load rabbitmq.service
+$ fleetctl start rabbitmq.service
 Unit rabbitmq.service loaded on 15d83e47.../10.150.82.60
 ```
 
-## Load httpd
+**Wait for it to start**
+
+It may show as "activating":
+
+```
+$ fleetctl list-units
+UNIT			MACHINE				ACTIVE		SUB
+rabbitmq.service	15d83e47.../10.150.82.60	activating	start-pre
+```
+
+After a while it will change to active.  Once it's active, you can move on to the next step.
+
+
+## Start httpd
 
 ```
 $ vi httpd.service  # copy/paste the file contents from below, modifying rabbit ip address
-$ fleetctl load httpd.service
+$ fleetctl start httpd.service
 Unit httpd.service loaded on 5b3c998b.../10.187.58.47
 ```
+
+**Wait for it to start**
+
+```
+$ fleetctl list-units
+```
+
+You should see the `httpd.service` as being active.
 
 **Verify httpd**
 
