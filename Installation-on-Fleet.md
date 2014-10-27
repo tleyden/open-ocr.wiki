@@ -1,4 +1,3 @@
-**These instructions are in progress -- extracted from https://github.com/tleyden/open-ocr/issues/16**
 
 # Kick off a cluster on AWS
 
