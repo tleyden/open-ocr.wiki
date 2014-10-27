@@ -59,6 +59,21 @@ rabbitmq.service	15d83e47.../10.150.82.60	activating	start-pre
 
 After a while it will change to active.  Once it's active, you can move on to the next step.
 
+## Start worker
+
+```
+$ vi worker.service  # copy/paste the file contents from the gist below, modifying rabbit ip address
+$ fleetctl start worker.service
+Unit worker.service loaded on 5b3c998b.../10.187.58.47
+```
+
+**Wait for it to start**
+
+```
+$ fleetctl list-units
+```
+
+You should see the `worker.service` as being active.
 
 ## Start httpd
 
@@ -78,19 +93,17 @@ You should see the `httpd.service` as being active.
 
 **Verify httpd**
 
-```
-$ curl -v http://10.187.58.47:8080/
-```
-
-You should see a non-empty response.
-
-## Start worker
+*Note: you will need to replace `10.187.58.47` with the ip address shown when you started the unit.*
 
 ```
-$ vi worker.service  # copy/paste the file contents from the gist below, modifying rabbit ip address
-$ fleetctl start worker.service
-Unit worker.service loaded on 5b3c998b.../10.187.58.47
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://10.187.58.47:8080/ocr
 ```
+
+You should see a non-empty response that starts with "You can create local variables...", which is the result of the image being run through OCR.
+
+# Exposing httpd port 8080 to outside world
+
+I haven't tried this yet.
 
 # Unit files gist
 
