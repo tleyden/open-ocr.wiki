@@ -42,7 +42,7 @@ If you don't do this, the nodes won't be able to communicate over the required p
 ## rabbitmq
 
 ```
-$ vi rabbitmq.service  # copy/paste the file contents from below
+$ vi rabbitmq.service  # copy/paste the file contents from the gist below
 $ fleetctl start rabbitmq.service
 Unit rabbitmq.service loaded on 15d83e47.../10.150.82.60
 ```
@@ -63,7 +63,7 @@ After a while it will change to active.  Once it's active, you can move on to th
 ## Start httpd
 
 ```
-$ vi httpd.service  # copy/paste the file contents from below, modifying rabbit ip address
+$ vi httpd.service  # copy/paste the file contents from the gist below, modifying rabbit ip address
 $ fleetctl start httpd.service
 Unit httpd.service loaded on 5b3c998b.../10.187.58.47
 ```
@@ -82,6 +82,16 @@ You should see the `httpd.service` as being active.
 $ curl -v http://10.187.58.47:8080/
 ```
 
-# Unit files
+You should see a non-empty response.
+
+## Start worker
+
+```
+$ vi worker.service  # copy/paste the file contents from the gist below, modifying rabbit ip address
+$ fleetctl start worker.service
+Unit worker.service loaded on 5b3c998b.../10.187.58.47
+```
+
+# Unit files gist
 
 See [OpenOCR Fleet Unit Files](https://gist.github.com/tleyden/efc4912c5db193955a5f) gist.
