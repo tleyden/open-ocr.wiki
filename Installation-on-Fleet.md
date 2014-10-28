@@ -1,9 +1,8 @@
-
 # Kick off a cluster on AWS
 
 * Go here: https://coreos.com/docs/running-coreos/cloud-providers/ec2/
 * Launch a 3 node cloud formation
-* At some point, it will ask you to inject an AWS key: use whatever you normally use to start EC2 instances.  For this discussion, let's assumed you used `aws.cer`
+* At some point, it will ask you to inject an AWS key: use whatever you normally use to start EC2 instances.  For this discussion, let's assumed you used `aws`, which corresponds to a file you have on your laptop called `aws.cer`
 
 # Setup SSH
 
