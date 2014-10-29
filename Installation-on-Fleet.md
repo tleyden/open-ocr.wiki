@@ -15,16 +15,6 @@ Parameters:
 * Go to EC2 console and pick any node, get the public IP
 * ssh in using this command `$ ssh -i aws.cer -A core@<instance ip>`
 
-# Configure security group
-
-If you don't do this, the nodes won't be able to communicate over the required ports.  For example, nobody will be able to connect to the rabbitmq node.
-
-* Go to AWS web console
-* Select Security groups / CoreOS SecurityGroup
-* Go to inbound section
-* You should see two entries for ports 4001 and 7001, that use a custom ip of something like `sg-d06921ba`
-* Create two more custom tcp rules for ports 5672 (rabbitmq) and 8080 (web server), and use the same custom ip as above rules use (`sg-d06921ba`).
-
 # Start units
 
 ```
