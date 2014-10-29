@@ -2,7 +2,7 @@
 
 [[Installation on Docker]]
 
-[[Installation on Fleet]]
+[[Installation on CoreOS Fleet]]
 
 ### Platform Specific 
 
