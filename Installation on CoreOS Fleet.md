@@ -29,11 +29,10 @@ $ ./start-fleet.sh
 
 ```
 $ fleetctl list-units
-UNIT				MACHINE				ACTIVE	SUB
-httpd.service			7a3deefa.../10.13.190.245	active	running
-rabbitmq.service		87ce46ea.../10.169.56.130	active	running
-rabbitmq_announce.service	87ce46ea.../10.169.56.130	active	running
-worker.service			d2a28265.../10.63.23.86		active	running
+httpd.service                   7a3deefa.../10.13.190.245	active	running
+rabbitmq.service                87ce46ea.../10.169.56.130	active	running
+rabbitmq_announce.service       87ce46ea.../10.169.56.130	active	running
+worker.service                  d2a28265.../10.63.23.86		active	running
 ```
 
 # Verify 
