@@ -53,11 +53,15 @@ You should see "You can create local variables .. " which is the decoded OCR out
 * Go to your EC2 console
 * Ssh into each of your 3 core instances via public ip
 * Run `sudo docker ps`
-* If it says "httpd", then the public ip you just ssh'd into is the one running httpd
+* If it says "httpd", then the public ip you just ssh'd into is the one running httpd.  Eg, ec2-174-129-90-33.compute-1.amazonaws.com
 
 ## Run curl
 
 Repeat the above curl command in the Verify section above, but this time use the public ip you found in the previous step.
+
+```
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://ec2-174-129-90-33.compute-1.amazonaws.com:8080/ocr
+```
 
 # Debugging
 
