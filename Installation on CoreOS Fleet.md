@@ -1,6 +1,8 @@
 # Kick off a cluster on AWS
 
-[<img src="https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png">](https://console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#cstack=sn%7ECoreOS-stable%7Cturl%7Ehttp://tleyden-misc.s3.amazonaws.com/open-ocr/coreos-stable-pv.template)
+[<img src="https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png">](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#cstack=sn%7ECoreOS-stable%7Cturl%7Ehttp://tleyden-misc.s3.amazonaws.com/open-ocr/coreos-stable-pv.template) 
+
+*NOTE: this is hardcoded to use the us-east-1 region, so if you need a different region, you should edit the URL accordingly*
 
 Parameters:
 
