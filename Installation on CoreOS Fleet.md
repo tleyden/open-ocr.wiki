@@ -46,7 +46,9 @@ $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly
 
 You should see "You can create local variables .. " which is the decoded OCR output.
 
-# Connecting to the REST service from your laptop
+# Using OpenOCR via public ip
+
+The security group configuration already allows connections to port 8080 from the outside world, but to connect from outside you need to find the public ip of the CoreOS machine running the httpd service.
 
 ## Find the public ip address of the httpd unit
 
