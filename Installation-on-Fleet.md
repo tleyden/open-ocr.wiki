@@ -17,6 +17,8 @@ Parameters:
 
 # Start units
 
+The following will kickoff all the docker containers required to run OpenOCR.  You should end up with three docker containers, one running on each CoreOS machine.
+
 ```
 $ wget https://raw.githubusercontent.com/tleyden/open-ocr/master/docs/coreos-fleet/start-fleet.sh
 $ chmod +x start-fleet.sh
