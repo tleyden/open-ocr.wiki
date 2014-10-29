@@ -64,18 +64,6 @@ Repeat the above curl command in the Verify section above, but this time use the
 $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://ec2-174-129-90-33.compute-1.amazonaws.com:8080/ocr
 ```
 
-# Run more workers
-
-Run this on the same CoreOS machine where you ran the `start-fleet.sh` script:
-
-```
-$ fleetctl stop worker.service
-$ cp worker.service worker.1.service; cp worker.service worker.2.service; cp worker.service worker.3.service
-$ fleetctl start worker.[0-9].service
-```
-
-This will start a worker on all three machines in your CoreOS cluster.
-
 # Debugging
 
 If things aren't working, you'll first need to make a change to the SSH setup before you can debug it.
