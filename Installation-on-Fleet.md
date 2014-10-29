@@ -48,6 +48,19 @@ $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly
 
 You should see "You can create local variables .. " which is the decoded OCR output.
 
+# Connecting to the REST service from your laptop
+
+## Find the public ip address of the httpd unit
+
+* Go to your EC2 console
+* Ssh into each of your 3 core instances via public ip
+* Run `sudo docker ps`
+* If it says "httpd", then the public ip you just ssh'd into is the one running httpd
+
+## Run curl
+
+Repeat the above curl command in the Verify section above, but this time use the public ip you found in the previous step.
+
 # Debugging
 
 If things aren't working, you'll first need to make a change to the SSH setup before you can debug it.
@@ -81,7 +94,5 @@ To ssh into the httpd.service unit, run
 $ fleetctl ssh httpd.service
 ```
 
-# Exposing httpd port 8080 to outside world
 
-I haven't tried this yet.
 
