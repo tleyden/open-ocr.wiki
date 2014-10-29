@@ -8,11 +8,9 @@ Parameters:
 * Discovery URL - as it says, you need to grab a new token from https://discovery.etcd.io/new and paste it in the box.
 * KeyPair:  use whatever you normally use to start EC2 instances.  For this discussion, let's assumed you used `aws`, which corresponds to a file you have on your laptop called `aws.cer`
 
+# SSH into any of the CoreOS machines
 
-
-# SSH into CoreOS machine
-
-* Go to EC2 console and pick any node, get the public IP
+* Go to EC2 console and pick any of the 3 ec2 instances you just started, get the public IP
 * ssh in using this command `$ ssh -i aws.cer -A core@<instance ip>`
 
 # Start units
