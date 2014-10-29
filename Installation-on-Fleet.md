@@ -13,7 +13,7 @@ Parameters:
 * Go to EC2 console and pick any of the 3 ec2 instances you just started, get the public IP
 * ssh in using this command `$ ssh -i aws.cer -A core@<instance ip>`
 
-# Start units
+# Start units (docker containers)
 
 The following will kickoff all the docker containers required to run OpenOCR.  You should end up with three docker containers, one running on each CoreOS machine.
 
