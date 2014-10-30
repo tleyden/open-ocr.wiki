@@ -6,9 +6,9 @@
 
 ### Platform Specific 
 
-[[Installation on Orchard]]
-
 [[Installation on Google Compute Engine]]
+
+[Installation on AWS](https://github.com/tleyden/open-ocr/wiki/Installation-on-CoreOS-Fleet)
 
 [[Installation on Tutum]]
 
