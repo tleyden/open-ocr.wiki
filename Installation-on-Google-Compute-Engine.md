@@ -20,7 +20,7 @@ This assumes you are going to use 8080 as your `HTTP_PORT` in the step below whe
 On your workstation with the `gcloud` tool installed, run:
 
 ```
-$ gcloud compute instances list -l
+$ gcloud compute instances list
 name     status  zone          machineType internalIP   externalIP
 open-ocr RUNNING us-central1-a f1-micro    10.240.74.44 142.222.178.49
 ```
