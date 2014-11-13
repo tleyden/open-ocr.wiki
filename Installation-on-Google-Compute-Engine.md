@@ -31,11 +31,11 @@ Your external ip is listed under the externalIP column, eg `142.222.178.49` in t
 
 SSH into your GCE instance as described in the last step of [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/) and run the following commands:
 
-*Make sure that you substitute `DOCKER_HOST` with the host address from the above step, and choose a sensible value for `RABBITMQ_PASS`*  
+*Make sure that you substitute `RABBITMQ_HOST` with the host address from the above step, and choose a sensible value for `RABBITMQ_PASS`*  
 
 ```
 gce:~$ curl -O https://raw.githubusercontent.com/tleyden/open-ocr/master/launcher/launcher.sh
-gce:~$ export DOCKER_HOST=142.222.178.49 RABBITMQ_PASS=supersecret2 HTTP_PORT=8080
+gce:~$ export RABBITMQ_HOST=142.222.178.49 RABBITMQ_PASS=supersecret2 HTTP_PORT=8080
 gce:~$ chmod +x launcher.sh
 gce:~$ ./launcher.sh gce
 ```
@@ -45,8 +45,8 @@ gce:~$ ./launcher.sh gce
 From your workstation or any other machine, run:
 
 ```
-$ export DOCKER_HOST=142.222.178.49 HTTP_PORT=8080
-$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+$ export RABBITMQ_HOST=142.222.178.49 HTTP_PORT=8080
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage","engine":"tesseract"}' http://${RABBITMQ_HOST}:${HTTP_PORT}/ocr
 ```
 
 and you should see the following decoded OCR text output:
