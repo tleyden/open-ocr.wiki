@@ -9,8 +9,8 @@ At this point you should be ssh'd into your GCE instance
 This should be run on your workstation, and assumes you've already installed the `gcloud` utility as described in [Running Docker on Google Compute Engine](http://docs.docker.com/installation/google/).
 
 ```
-$ gcloud compute firewalls create allow-8080 --allow tcp:8080
-$ gcloud compute firewalls create allow-5672 --allow tcp:5672
+$ gcloud compute firewall-rules create allow-8080 --allow tcp:8080
+$ gcloud compute firewall-rules create allow-5672 --allow tcp:5672
 ```
 
 This assumes you are going to use 8080 as your `HTTP_PORT` in the step below when you launch the docker images.
