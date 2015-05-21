@@ -7,14 +7,14 @@ Here is an example of [[Stroke Width Transform In Action]].
 This was just recently added, and so the `launcher.sh` script hasn't been updated yet.  In the meantime, you should be able to get it running with the following:
 
 ```
-$ export AMQP_URI=amqp://admin:${RABBITMQ_PASS}@${DOCKER_HOST}/
+$ export AMQP_URI=amqp://admin:${RABBITMQ_PASS}@${RABBITMQ_HOST}/
 $ docker run -d tleyden5iwx/open-ocr-preprocessor open-ocr-preprocessor -amqp_uri "${AMQP_URI}" -preprocessor "stroke-width-transform"
 ```
 
 ### Verifying it works
 
 ```
-$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"]}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"]}' http://${RABBITMQ_HOST}:${HTTP_PORT}/ocr
 ```
 
 Expected result:
@@ -26,7 +26,7 @@ YH XMCDMTDC
 ### Compare to default Tesseract output
 
 ```
-$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract"}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract"}' http://${RABBITMQ_HOST}:${HTTP_PORT}/ocr
 ```
 
 Expected result:
@@ -43,7 +43,7 @@ As you can see, in this particular case the Stroke Width Transform makes a huge 
 By default, it expects black text on a white background.  However, if you have white text on a black background, you will want to pass an additional parameter as follows:
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"], "preprocessor-args":{"stroke-width-transform":"0"}}' http://${DOCKER_HOST}:${HTTP_PORT}/ocr
+curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"], "preprocessor-args":{"stroke-width-transform":"0"}}' http://${RABBITMQ_HOST}:${HTTP_PORT}/ocr
 ```
 
 Legal values for `preprocessor-args/stroke-width-transform`:
