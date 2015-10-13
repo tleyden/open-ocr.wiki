@@ -47,6 +47,16 @@ $ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly
 
 You should see "You can create local variables .. " which is the decoded OCR output.
 
+In order to verify the Stroke Width Transform the following is needed:
+
+```
+$ export AMQP_URI=amqp://admin:${RABBIT_PASS}@${RABBIT_HOST}/
+$ docker run -d tleyden5iwx/open-ocr-preprocessor open-ocr-preprocessor -amqp_uri "${AMQP_URI}" -preprocessor "stroke-width-transform"
+$ curl -X POST -H "Content-Type: application/json" -d '{"img_url":"http://bit.ly/ocrimage-swt","engine":"tesseract", "preprocessors":["stroke-width-transform"]}' http://${HTTPD_SERVICE}:8080/ocr
+YH XMCDMTDC
+```
+
+
 # Using OpenOCR via public ip
 
 The security group configuration already allows connections to port 8080 from the outside world, but to connect from outside you need to find the public ip of the CoreOS machine running the httpd service.
