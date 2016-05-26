@@ -14,6 +14,10 @@
 
 [[Installation on Tutum]]
 
+### Demo Service on the [21 Marketplace](21.co/mkt/) 
+
+[[Trying out OpenOCR on the 21 Marketplace]]
+
 ### Preprocessors
 
 [[Stroke Width Transform]]
