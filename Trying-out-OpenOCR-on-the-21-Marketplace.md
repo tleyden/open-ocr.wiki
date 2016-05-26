@@ -1,5 +1,5 @@
 
-A demo service of OpenOCR is running on the 21 marketplace!  
+A demo service of OpenOCR is running on the 21 marketplace!  You can make requests against the demo service API for the small fee of 10K Satoshi.
 
 To try it, [download the 21 client](https://21.co/signup/) and run:
 
