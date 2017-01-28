@@ -12,8 +12,6 @@
 
 [Installation on AWS](https://github.com/tleyden/open-ocr/wiki/Installation-on-CoreOS-Fleet)
 
-[[Installation on Tutum]]
-
 ### Preprocessors
 
 [[Stroke Width Transform]]
