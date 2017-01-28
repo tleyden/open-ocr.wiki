@@ -1,1 +1,0 @@
-The demo service is no longer running.
